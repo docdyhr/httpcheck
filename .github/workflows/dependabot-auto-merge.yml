@@ -1,64 +1,31 @@
-# .github/workflows/dependabot-auto-merge.yml
+# Dependabot auto-merge: thin caller of the org's reusable workflow.
 #
-# Native patch-bump auto-merge for Dependabot PRs — no AI required.
+# Patch updates, and minor updates of development dependencies, get
+# auto-merge (GitHub merges once the required checks on main pass). Majors
+# get the `needs-human` label. Everything else waits for review. The policy
+# and its tests live in docdyhr/.github:
+#   .github/workflows/dependabot-auto-merge.yml
 #
-# Replaces the Claude-based claude-dependabot-merge.yml for PATCH version bumps.
-# Minor and major bumps still require human review (and optionally Claude triage).
-#
-# Prerequisites:
-#   - "Allow auto-merge" must be enabled in Settings → General → Pull Requests.
-#   - Required CI checks must pass before the PR can merge.
-#
-# Behaviour:
-#   - patch bump   → approve + enable auto-merge (merges when CI passes)
-#   - minor bump   → skipped here; handled by Claude triage if configured
-#   - major bump   → skipped here; requires manual review
+# Needs: Settings → General → "Allow auto-merge" on, and at least one required
+# status check on main. Without a required check the reusable workflow refuses
+# to enable auto-merge, because `gh pr merge --auto` would merge before CI.
 
-name: Dependabot Patch Auto-merge
+name: Dependabot auto-merge
 
+# pull_request, not pull_request_target: a same-repo Dependabot PR gets the
+# write permissions declared below, and since 2026-12-02 GitHub blocks
+# pull_request_target on public repositories unless an event policy allows it.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   auto-merge:
-    name: Auto-merge patch bump
-    runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
-
-    steps:
-      - name: Fetch Dependabot metadata
-        id: meta
-        uses: dependabot/fetch-metadata@v3
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-
-      - name: Approve patch bump
-        if: steps.meta.outputs.update-type == 'version-update:semver-patch'
-        run: gh pr review --approve "$PR_URL"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        continue-on-error: true
-
-      - name: Enable auto-merge for patch bump
-        if: steps.meta.outputs.update-type == 'version-update:semver-patch'
-        run: |
-          gh pr merge --auto --squash "$PR_URL"
-          echo "Auto-merge enabled for: $PR_NUMBER ($UPDATE_TYPE)"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
-
-      - name: Report skipped non-patch PR
-        if: steps.meta.outputs.update-type != 'version-update:semver-patch'
-        run: |
-          echo "Skipping non-patch bump (type=$UPDATE_TYPE) — requires review."
-        env:
-          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: docdyhr/.github/.github/workflows/dependabot-auto-merge.yml@v1
+    permissions:
+      contents: write # merge
+      pull-requests: write # enable/disable auto-merge, add the label
+      issues: write # create the label if the repo lacks it
