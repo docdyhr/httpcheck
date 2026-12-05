@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### CI
 
-- **Dependabot auto-merge now calls the org workflow.** `.github/workflows/dependabot-auto-merge.yml` is a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml@v1` on `pull_request`. The old in-repo workflow ran on `pull_request_target`, which GitHub has blocked on public repositories since 2026-12-02, so it had stopped starting (last run 2026-12-01). Patch updates and minor updates of development dependencies get auto-merge once the required checks pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It no longer approves the PR.
+- **Dependabot auto-merge now calls the org workflow.** `.github/workflows/dependabot-auto-merge.yml` is a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml` at `v1.1.0` (pinned by commit SHA) on `pull_request`. The old in-repo workflow ran on `pull_request_target`, which GitHub has blocked on public repositories since 2026-12-02, so it had stopped starting (last run 2026-12-01). Patch updates and minor updates of development dependencies get auto-merge once the required checks pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It no longer approves the PR.
 
 ## [1.5.1] - 2026-10-22
 
