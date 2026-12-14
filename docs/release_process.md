@@ -21,7 +21,7 @@ approving. Use this checklist for every release.
    `release`) and `tests/test_init.py`. Leave historical mentions (benchmark
    baselines, past releases) alone.
 3. Move `[Unreleased]` in `CHANGELOG.md` to `[X.Y.Z] - YYYY-MM-DD`, add the entry
-   to `docs/changelog.rst`, and update README, ROADMAP, TODO and CLAUDE.md wherever
+   to `docs/changelog.rst`, and update README, ROADMAP and TODO wherever
    they say "current", "unreleased" or "target".
 4. Run the quality gate locally:
    ```bash

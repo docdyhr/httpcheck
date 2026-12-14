@@ -17,7 +17,8 @@ httpcheck/
 ├── 📄 .pre-commit-config.yaml # Pre-commit hooks
 ├── 📄 .pylintrc            # Pylint configuration
 ├── 📄 CHANGELOG.md         # Version history
-├── 📄 CLAUDE.md            # AI assistant guidance
+├── 📄 AGENTS.md            # AI agent instructions
+├── 📄 CLAUDE.md            # Imports AGENTS.md
 ├── 📄 LICENSE              # MIT license
 ├── 📄 README.md            # Main project documentation
 ├── 📄 ROADMAP.md           # Project roadmap
@@ -144,7 +145,7 @@ Code quality standards:
 - `CHANGELOG.md` - Version history
 - `TODO.md` - Current development tasks
 - `ROADMAP.md` - Long-term project vision
-- `CLAUDE.md` - AI assistant guidance
+- `AGENTS.md` - AI agent instructions (`CLAUDE.md` imports it)
 
 ### Development Files
 - Source code in `/httpcheck/`
