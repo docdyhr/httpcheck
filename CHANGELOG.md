@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Agent instructions live in `AGENTS.md`.** It keeps the setup, test, lint and smoke commands and the hard boundaries (31 lines). `CLAUDE.md` (was 271 lines) is now the single line `@AGENTS.md`. Version, coverage and dependency snapshots that kept drifting are gone, and `docs/release_process.md` no longer asks a release to update them.
+- **Agent instructions live in `AGENTS.md`.** It keeps the setup, test, lint and smoke commands and the hard boundaries (29 lines). `CLAUDE.md` (was 271 lines) is now the single line `@AGENTS.md`. Version, coverage and dependency snapshots that kept drifting are gone, and `docs/release_process.md` no longer asks a release to update them.
 
 ### CI
 

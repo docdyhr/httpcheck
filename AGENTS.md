@@ -7,16 +7,15 @@ legacy `httpcheck.py` script.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"   # ".[macos]" + `brew install terminal-notifier` for notifications
+pip install -e ".[dev]"
 ```
 
 ## Test, lint, smoke
 
 ```bash
-pytest   # coverage gate (>=70%) comes from pyproject addopts
+pytest   # coverage gate comes from pyproject addopts
 pylint --fail-under=10.0 $(git ls-files '*.py' | grep -v tests/ | grep -v -E '(httpcheck_menubar|macos_notifications|test_menubar)\.py$')
 mypy httpcheck
-pip-audit
 python3 httpcheck.py --help
 python3 httpcheck.py -f @examples/domains.txt   # live network, threaded path
 ```
@@ -28,4 +27,3 @@ python3 httpcheck.py -f @examples/domains.txt   # live network, threaded path
   idna, anyio, h11). CI's pip-audit resolves fresh and won't catch a dropped floor.
 - `--async` is experimental: claim no speedup for it
   (`docs/development/ASYNC_BENCHMARK.md`).
-- When a flag changes, update the `--help` copy in README.md.

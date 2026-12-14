@@ -16,8 +16,8 @@ httpcheck/
 ├── 📄 .gitignore           # Git ignore rules
 ├── 📄 .pre-commit-config.yaml # Pre-commit hooks
 ├── 📄 .pylintrc            # Pylint configuration
-├── 📄 CHANGELOG.md         # Version history
 ├── 📄 AGENTS.md            # AI agent instructions
+├── 📄 CHANGELOG.md         # Version history
 ├── 📄 CLAUDE.md            # Imports AGENTS.md
 ├── 📄 LICENSE              # MIT license
 ├── 📄 README.md            # Main project documentation
