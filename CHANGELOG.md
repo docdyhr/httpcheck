@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Agent instructions live in `AGENTS.md`.** It keeps the setup, test, lint and smoke commands and the hard boundaries (29 lines). `CLAUDE.md` (was 271 lines) is now the single line `@AGENTS.md`. Version, coverage and dependency snapshots that kept drifting are gone, and `docs/release_process.md` no longer asks a release to update them.
+
 ### CI
 
 - **Dependabot auto-merge now calls the org workflow.** `.github/workflows/dependabot-auto-merge.yml` is a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml` at `v1.1.0` (pinned by commit SHA) on `pull_request`. The old in-repo workflow ran on `pull_request_target`, which GitHub has blocked on public repositories since 2026-12-02, so it had stopped starting (last run 2026-12-01). Patch updates and minor updates of development dependencies get auto-merge once the required checks pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It no longer approves the PR.
