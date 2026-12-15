@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Agent instructions live in `AGENTS.md`.** It keeps the setup, test, lint and smoke commands and the hard boundaries (29 lines). `CLAUDE.md` (was 271 lines) is now the single line `@AGENTS.md`. Version, coverage and dependency snapshots that kept drifting are gone, and `docs/release_process.md` no longer asks a release to update them.
+- Removed unused internal code (dead-code sweep): 15 unused imports in five test modules, and three never-read assignments (`result` in `macos_notifications.py`'s osascript fallback, two in tests). No behaviour changes.
 
 ### CI
 

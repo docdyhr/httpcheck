@@ -4,8 +4,6 @@ import csv
 import io
 import json
 
-import pytest
-
 from httpcheck.common import SiteStatus
 from httpcheck.output_formatter import (
     format_csv,

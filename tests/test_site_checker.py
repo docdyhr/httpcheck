@@ -1,7 +1,7 @@
 """Test cases for the site_checker module."""
 
 from datetime import datetime
-from unittest.mock import MagicMock, Mock, patch
+from unittest.mock import Mock, patch
 
 import pytest
 import requests
@@ -52,7 +52,7 @@ class TestSiteChecker:
             mock_session.get.return_value = mock_response
             mock_session_class.return_value = mock_session
 
-            result = check_site("https://example.com", timeout=5)
+            check_site("https://example.com", timeout=5)
 
             # Verify timeout was passed (with headers)
             mock_session.get.assert_called_with(
