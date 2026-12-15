@@ -183,7 +183,7 @@ class MacOSNotificationManager:
             script = f'display notification "{message}" with title "{title}"'
             import subprocess
 
-            result = subprocess.run(
+            subprocess.run(
                 ["osascript", "-e", script], capture_output=True, text=True, check=True
             )
             return True

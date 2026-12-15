@@ -8,19 +8,11 @@ and all CLI execution paths.
 
 import argparse
 import io
-import sys
-from datetime import datetime
-from unittest.mock import AsyncMock, MagicMock, Mock, mock_open, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from httpcheck.cli import (
-    _add_file_arguments,
-    _add_output_arguments,
-    _add_redirect_arguments,
-    _add_request_arguments,
-    _add_request_customization_arguments,
-    _add_tld_arguments,
     _create_argument_parser,
     _print_verbose_header,
     _process_file_input,
@@ -1007,7 +999,7 @@ class TestGetArguments:
         mock_logger_instance = MagicMock()
         mock_logger.return_value = mock_logger_instance
 
-        options = get_arguments()
+        get_arguments()
 
         # Check that logger.warning was called about SSL
         assert mock_logger_instance.warning.called

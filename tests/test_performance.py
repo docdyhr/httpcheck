@@ -5,7 +5,6 @@ Run with: pytest tests/test_performance.py --benchmark-only
 """
 
 import asyncio
-import io
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
